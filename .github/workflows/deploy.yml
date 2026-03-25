@@ -1,0 +1,23 @@
+name: Push to Physgun
+on:
+  push:
+    branches:
+      - main # Change this to 'master' if your main branch is named master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy via SFTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.PHYSGUN_IP }}
+          username: ${{ secrets.PHYSGUN_USER }}
+          password: ${{ secrets.PHYSGUN_PASSWORD }}
+          port: 2022
+          local-dir: ./
+          # Change 'my-addon-folder' to the name of your folder on the server
+          server-dir: /home/container/garrysmod/addons/my-addon-folder/
