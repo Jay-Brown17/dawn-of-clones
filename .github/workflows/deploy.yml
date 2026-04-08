@@ -20,4 +20,4 @@ jobs:
           port: 2022
           local-dir: ./
           # Change 'my-addon-folder' to the name of your folder on the server
-          server-dir: /home/container/garrysmod/addons/my-addon-folder/
+          server-dir: /home/container/garrysmod/addons/
